@@ -199,9 +199,13 @@ test("a terminal first stage stops at its horizontal segment", async () => {
 });
 
 test("reduced motion disables autoplay, preserves manual stepping, and removes its listener", async () => {
+  let resolveReduceMotion!: (enabled: boolean) => void;
+  const pendingPreference = new Promise<boolean>((resolve) => {
+    resolveReduceMotion = resolve;
+  });
   jest
     .spyOn(AccessibilityInfo, "isReduceMotionEnabled")
-    .mockResolvedValue(true);
+    .mockReturnValue(pendingPreference);
   const remove = jest.fn();
   jest
     .spyOn(AccessibilityInfo, "addEventListener")
@@ -215,7 +219,14 @@ test("reduced motion disables autoplay, preserves manual stepping, and removes i
       onStageSelect={jest.fn()}
     />,
   );
-  await act(async()=>{await Promise.resolve();});
+  // Resolve the asynchronous native preference inside act, then inspect the
+  // resulting UI state rather than relying on a microtask after render.
+  expect(screen.getByLabelText("Putar").props.accessibilityState.disabled).toBe(
+    false,
+  );
+  await act(async () => {
+    resolveReduceMotion(true);
+  });
   expect(screen.getByLabelText("Putar").props.accessibilityState.disabled).toBe(
     true,
   );

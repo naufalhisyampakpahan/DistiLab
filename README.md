@@ -29,6 +29,11 @@ npm ci
 npm start
 ```
 
-Pemeriksaan: `npm run check`. Build APK: [panduan Android](docs/BUILD_ANDROID.md).
+Pemeriksaan: `npm run check` (TypeScript dan Jest). GitHub Actions menjalankan
+`npm ci` dan pemeriksaan yang sama pada setiap pull request dan push ke
+`main` menggunakan Node.js 24 LTS. Pemeriksaan ini tidak membangun APK atau
+menggantikan pengujian Android fisik.
+
+Build APK: [panduan Android](docs/BUILD_ANDROID.md).
 
 [Metodologi](docs/METODOLOGI.md) · [Validasi](docs/VALIDASI.md) · [Desain FigCraft](design/figcraft/DistiLab-Desain.figcraft)
